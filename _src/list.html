@@ -1,0 +1,51 @@
+{# A numbered list page: projects.html and research.html. #}
+{% extends "base.html" %}
+{% block main %}
+    <main>
+      {%- if page.heading %}
+      <h1 class="heading">{{ page.heading }}</h1>
+      {%- endif %}
+      {%- if page.intro %}
+      <p class="intro">{{ page.intro | md }}</p>
+      {%- endif %}
+      {%- for g in page.groups %}
+      {%- if g.heading %}
+      {%- if page.heading %}
+      <h2 class="group">{{ g.heading }}</h2>
+      {%- else %}
+      <h1 class="heading">{{ g.heading }}</h1>
+      {%- endif %}
+      {%- endif %}
+      {%- if g.intro %}
+      <p class="intro">{{ g.intro | md }}</p>
+      {%- endif %}
+      <ol class="entries">
+        {%- for e in g.entries or [] %}
+        <li{% if e.image %} class="has-teaser"{% endif %}>
+          {%- if e.image %}
+          <a class="teaser" href="{{ e.url or e.image }}" tabindex="-1">
+            <img{% if e.image_dark %} class="on-light"{% endif %} src="{{ e.image }}" width="152" height="114" alt="{{ e.image_alt or '' }}">
+            {%- if e.image_dark %}
+            <img class="on-dark" src="{{ e.image_dark }}" width="152" height="114" alt="{{ e.image_alt or '' }}">
+            {%- endif %}
+          </a>
+          {%- endif %}
+          <div>
+          <p class="title">{% if e.url %}<a href="{{ e.url }}">{{ e.title | md }}</a>{% else %}{{ e.title | md }}{% endif %}</p>
+          {%- if e.authors %}
+          <p>{{ e.authors | md }}</p>
+          {%- endif %}
+          {%- if e.where or e.year or e.links %}
+          <p class="meta">{{ [e.where, e.year] | select | join(", ") | md }}
+            {%- for l in e.links or [] %} | <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+          {%- endif %}
+          {%- if e.note %}
+          <p>{{ e.note | md }}</p>
+          {%- endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endfor %}
+    </main>
+{% endblock %}

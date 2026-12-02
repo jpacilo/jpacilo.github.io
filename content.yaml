@@ -2,10 +2,10 @@
 # or `make build` from the workspace root to regenerate the index.html.
 
 site:
-  title: Joshua Acilo
+  title: Joshua Paolo Acilo
   description:
 
-name: Joshua Acilo
+name: Joshua Paolo Acilo
 
 photo: ../img/spec.JPG
 photo_focus: auto
@@ -22,16 +22,20 @@ bio: >-
     I hold an MEng in Artificial Intelligence from [UPD](https://up.edu.ph/) and BSc in Electronics Engineering from [UST](https://www.ust.edu.ph/).
 
 links:
-  - label: Photo
+  - label: photo
     url: img/photo.jpg
-  - label: Email
+  - label: email
     url: mailto:joshuaacilo.13@gmail.com
-  - label: Github
+  - label: github
     url: https://github.com/jpacilo
+  - label: projects
+    url: projects.html
+  - label: research
+    url: research.html
   - label: CV
     url: https://drive.google.com/file/d/1-iFVLskmap9kmVD407VIhy_SreiwSSY1/view?usp=drive_link
 
-research:
+phd:
   heading: Seeking a PhD Position
   intro: >-
     I’m looking to start my PhD in Central Europe in late Q2 2027. My current interests are the following:
@@ -46,3 +50,79 @@ research:
         how can we use ML/AI to accurately represent and simulate complex systems and processes in the energy and climate domains?
 
 news: []
+
+# The two list pages, numbered in the order below (newest first). Only title is required:
+# url makes the title a link, links adds more after the year, note is a short summary.
+# Groups split a page into sections, each with its own heading and optional intro. A page heading
+# above them (research) is optional; without one (projects) the group headings take its size.
+
+# Technical reports: explainers, replications, benchmarks. image is the teaser (4:3, 540px
+# wide, in img/projects/); image_dark is optional, for the dark theme.
+projects:
+  groups:
+    - heading: Explainers
+      intro: >-
+        A selected few of my previous works that I decided to extend into interactive explainers and benchmarks,
+        for the sake of understanding the ideas more deeply and making them easier for others to explore and&nbsp;ponder.
+      entries:
+        - title: Re-thinking generalisation in deep learning
+          url: https://huggingface.co/spaces/jpacilo/rethinking-generalisation
+          image: img/projects/rethinking-generalisation-light.webp
+          image_dark: img/projects/rethinking-generalisation-dark.webp
+          image_alt: Training loss falling to zero for true labels and four randomisations
+          note: >-
+            Interactive explainer and reproducibility study of one of the seminal AI papers of 2016.
+            The same network that classifies CIFAR-10 at 86% can also memorise purely random labels,
+            so capacity alone can't explain why deep networks&nbsp;generalise.
+        - title: Understanding search with the 8-puzzle
+          url: https://huggingface.co/spaces/jpacilo/understanding-search
+          image: img/projects/understanding-search-light.webp
+          image_dark: img/projects/understanding-search-dark.webp
+          image_alt: A* search tree with the solution path highlighted
+          note: >-
+            Interactive benchmark and explainer of search algorithms using the classic sliding puzzle.
+            Step through the A* algorithm, see what makes a good heuristic across all 181k reachable boards,
+            and compare solvers on speed, memory and solution&nbsp;length.
+
+research:
+  heading: Research
+  groups:
+    - heading: Published work
+      entries:
+        - title: "Retrieval Augmented Structured Generation: Information Extraction as Tool Use"
+          url: https://doi.org/10.1109/MIPR62202.2024.00042
+          authors: "F. Cesista, R. Aguiar, J. Kim, **P. Acilo**"
+          where: IEEE MIPR
+          year: 2024
+        - title: Vision Based Traffic Sign Compliance Evaluation using Convolutional Nets
+          url: https://doi.org/10.1109/ICASI.2018.8394502
+          authors: "E. Roxas, **J. Acilo**, R. Vicerra, E. Dadios, A. Bandala"
+          where: IEEE ICASI
+          year: 2018
+        - title: Traffic Signs Integrity Analysis using Deep Transfer Learning
+          url: https://doi.org/10.1109/CSPA.2018.8368695
+          authors: "**J. Acilo**, A. Dela Cruz, M. Kaw, M. Mabanta, V. Pineda, E. Roxas"
+          where: IEEE CSPA
+          year: 2018
+    - heading: Manuscripts
+      entries:
+        - title: Canonical Finetuning of DeBERTa Model for Prompt Free Holistic Essay Scoring
+          url: https://drive.google.com/file/d/1oASHhn__qD_WQkKyH0hk0On4BN5JyklC/view?usp=drive_link
+          authors: "**J. Acilo**, P. Naval Jr."
+          year: 2025
+        - title: Regression Analysis of Household Cooling Based on Building Design Parameters
+          url: https://drive.google.com/file/d/1EOQX1Tv8dBdB8BoeL7BoEQnWHUUhnbP2/view?usp=drive_link
+          authors: "**J. Acilo**, P. Abeto"
+          year: 2024
+    - heading: Posters
+      entries:
+        - title: Faster Energy System LPs for Model Federation via Reformulation and Caching
+          url: https://drive.google.com/file/d/1EaSgKbDpng1UsVj5TXjiWfqmRINocgSS/view?usp=drive_link
+          authors: "J. Acilo (this is an on-going work)"
+          where: TUM CREATE, Singapore; Technical University of Munich, Germany
+          year: 2026
+        - title: Measuring Urban Green Inequality using Satellite and Street View Imagery
+          url: https://drive.google.com/file/d/1qIK4FV0S4vGeuOOYQ3VbwrVSFGvHIoOo/view?usp=drive_link
+          authors: "**J. Acilo**, L. Leal, N. Borlongan, R. Cajote"
+          where: MEng degree capstone
+          year: 2025

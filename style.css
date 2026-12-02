@@ -1,5 +1,5 @@
-/* Type ratios after ruiying-ma.github.io. Layout: one lean column — name, links, bio,
-   then a few short sections.
+/* Type ratios after ruiying-ma.github.io. Layout: one lean column — name and links,
+   then the bio and a short section, or a numbered list (projects, research).
    Colours: FF7 Remake/Rebirth — Midgar steel neutrals, materia (mako) green for links.
    Type: Newsreader, self-hosted. */
 
@@ -63,7 +63,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;   /* the header stays put between long and short pages */
+}
 
 body {
   margin: 0;
@@ -154,14 +157,11 @@ p {
 :root[data-theme="dark"] .theme .moon { display: none; }
 :root[data-theme="dark"] .theme .sun { display: block; }
 
-/* ---------- Bio: name and paragraphs ---------- */
+/* ---------- Header, on every page: name, with the links below it ---------- */
 
-.bio {
-  margin-bottom: var(--section-gap);
-  padding-bottom: var(--section-gap);
-}
+.top { margin-bottom: 1.5rem; }
 
-h1 {
+.name {
   margin: 0;
   color: var(--ink);
   font-size: var(--h1-size);
@@ -170,7 +170,52 @@ h1 {
   letter-spacing: -0.015em;
 }
 
+.name a {
+  color: inherit;
+  font-weight: inherit;
+}
 
+.name a:hover { color: var(--accent); text-decoration: none; }
+
+/* Each item carries the "|" before it, and the list is pulled left by that width and
+   clipped, so a line never starts (or ends) with a stray "|" when the links wrap. */
+.links {
+  --sep: 1.15rem;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.links ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 calc(-1 * var(--sep));
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  display: flex;
+  font-size: 0.96875rem;   /* 15.5px: a step under the 17.5px body */
+}
+
+.links li::before {
+  content: "|";
+  width: var(--sep);
+  color: var(--muted);
+  text-align: center;
+}
+
+.links a:focus-visible { outline-offset: -2px; }   /* stays inside the clipped box */
+
+.links [aria-current] { color: var(--ink); }
+
+/* ---------- Bio ---------- */
+
+.bio {
+  margin-bottom: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}
 
 /* Justified bio, with hyphenation so the gaps between words stay even. Phones keep
    ragged lines, where justified text would leave big gaps. */
@@ -179,22 +224,6 @@ h1 {
     text-align: justify;
     hyphens: auto;
   }
-}
-
-/* Links sit right under the name, then a gap before the bio */
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0.15rem 0 1.25rem;
-}
-
-.links a { font-size: 0.96875rem; }   /* 15.5px: a step under the 17.5px body */
-
-.links a:not(:last-child)::after {
-  content: "·";
-  margin: 0 0.3rem;
-  color: var(--soft);
-  display: inline-block;   /* keeps the dot out of the hover underline */
 }
 
 /* ---------- Sections ---------- */
@@ -237,6 +266,116 @@ section > p.intro { margin-bottom: 0.7em; }
 .bio .bullets li + li { margin-top: 0.55em; }
 
 .directions li + li { margin-top: 0.3rem; }
+
+/* ---------- Projects and research: a numbered list ---------- */
+
+main { counter-reset: entry; }   /* numbering runs on across groups */
+
+.group {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+
+.entries + .group { margin-top: 1.6rem; }
+
+.entries + .heading { margin-top: 2.25rem; }
+
+.heading {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: 1.625rem;   /* same as h2 */
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+main > .intro { margin-bottom: 0.7em; }
+
+/* A clear gap between an intro and the list */
+.wide .intro { margin-bottom: 2rem; }
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries > li {
+  position: relative;
+  padding-left: 1.9rem;
+  counter-increment: entry;
+}
+
+.entries > li + li { margin-top: 1.1rem; }
+
+.entries > li::before {
+  content: counter(entry) ".";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entries p {
+  font-size: 0.96875rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.entries .title {
+  color: var(--ink);
+  font-size: 1rem;   /* 16px: the longest title still fits on one line */
+  font-weight: 600;
+  line-height: var(--line-body);
+}
+
+.entries .meta { color: var(--muted); }
+
+/* Teaser image (projects): beside the text, above it on phones */
+.wide { max-width: 940px; }   /* tuned: both project blurbs fill three even lines */
+
+.has-teaser {
+  --w: 152px;   /* 114px tall, just over the text beside it */
+  display: grid;
+  grid-template-columns: var(--w) minmax(0, 1fr);
+  gap: 0 1.5rem;
+  align-items: center;
+}
+
+/* A short paragraph here, so fill the lines rather than split them evenly */
+.has-teaser p:not(.title) { text-wrap: pretty; }
+
+.has-teaser .title { margin-bottom: 0.3rem; }
+
+.entries > .has-teaser + .has-teaser { margin-top: 2.5rem; }
+
+@media (min-width: 900px) {
+  .has-teaser { column-gap: 2.5rem; }
+}
+
+.teaser img {
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 0.75);
+  object-fit: contain;
+}
+
+.teaser .on-dark { display: none; }
+
+:root[data-theme="dark"] .teaser .on-dark { display: block; }
+:root[data-theme="dark"] .teaser .on-light { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .teaser .on-dark { display: block; }
+  :root:not([data-theme="light"]) .teaser .on-light { display: none; }
+}
+
+@media (max-width: 640px) {
+  .has-teaser { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+
+  .entries > .has-teaser::before { align-self: start; }   /* number level with the image */
+}
 
 /* News: date in a fixed column, text beside it */
 .news {
@@ -281,10 +420,15 @@ footer p {
 @media (max-width: 640px) {
   .page { padding: 2rem 1.25rem 3.5rem; }
 
-  h1 { font-size: 1.875rem; }
+  .name { font-size: 1.875rem; }
+
+  /* Six links on one line from 360px up */
+  .links { --sep: 0.75em; font-size: clamp(0.8125rem, 3.6vw, 0.96875rem); }
+
+  .links li { font-size: inherit; }
 }
 
 /* Very small phones (320px): a touch smaller so the full name stays on one line */
 @media (max-width: 359px) {
-  h1 { font-size: 1.625rem; }
+  .name { font-size: 1.625rem; }
 }

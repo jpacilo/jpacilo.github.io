@@ -4,7 +4,7 @@
 # ///
 """Local preview server: edit content.yaml, hit refresh, see the change.
 
-- Rebuilds index.html on page load whenever content.yaml, the template, the build
+- Rebuilds the pages on load whenever content.yaml, the template, the build
   script or the photo changed since the last build.
 - Tells the browser not to cache anything, so CSS edits show up on a plain refresh too.
 - If the build fails (say, a YAML indentation slip), the browser shows the error.
@@ -27,7 +27,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build  # noqa: E402
 
 SITE = build.SITE
-OUTPUT = build.OUTPUT
 lock = threading.Lock()
 
 
@@ -43,9 +42,9 @@ def sources() -> list[Path]:
 
 
 def stale() -> bool:
-    if not OUTPUT.exists():
+    if not all(o.exists() for o in build.OUTPUTS):
         return True
-    built = OUTPUT.stat().st_mtime
+    built = min(o.stat().st_mtime for o in build.OUTPUTS)
     return any(f.stat().st_mtime > built for f in sources())
 
 
@@ -67,7 +66,7 @@ def rebuild() -> str | None:
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.path.split("?")[0] in ("/", "/index.html"):
+        if self.path.split("?")[0] in ("/", *(f"/{o.name}" for o in build.OUTPUTS)):
             error = rebuild()
             if error:
                 body = f"Build failed, so the page wasn't updated:\n\n{error}\n".encode()

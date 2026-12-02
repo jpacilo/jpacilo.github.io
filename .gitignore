@@ -5,6 +5,12 @@
 img/*
 !img/photo.jpg
 
+# Project teasers: screenshots only, never camera formats
+!img/projects/
+img/projects/*
+!img/projects/*.webp
+!img/projects/*.png
+
 # The CV lives on Google Drive, not in this repo
 *.pdf
 

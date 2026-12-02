@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 SITE = Path(__file__).resolve().parent.parent
 CONTENT = SITE / "content.yaml"
 TEMPLATE_DIR = SITE / "_src"
-OUTPUT = SITE / "index.html"
+OUTPUTS = [SITE / f for f in ("index.html", "projects.html", "research.html")]
 PHOTO_OUT = "img/photo.jpg"   # generated from content.yaml's `photo`; the "photo" link opens it
 PHOTO_SIZE = 600
 RASTER = {".jpg", ".jpeg", ".png", ".webp"}
@@ -188,15 +188,27 @@ def main() -> int:
     )
     env.filters["md"] = md
     env.filters["paragraphs"] = paragraphs
-    page = env.get_template("template.html").render(
-        **data,
+    shared = dict(
+        data,
         updated=date.today().strftime("%B %Y"),
         # style.css?v=<hash>: the URL changes whenever the CSS does, so browsers (and
         # GitHub Pages' cache) never serve an old copy.
         css_version=hashlib.sha1((SITE / "style.css").read_bytes()).hexdigest()[:8],
     )
-    OUTPUT.write_text(page, encoding="utf-8")
-    print(f"Built {OUTPUT.relative_to(SITE.parent)} from {CONTENT.name}")
+    for out in OUTPUTS:
+        key = out.stem   # "projects" and "research" are the list pages' keys in content.yaml
+        page, template = {"file": out.name}, "template.html"
+        if key != "index":
+            section = data.get(key) or {}
+            page.update(tab=key.title(),   # browser tab title, same as the nav link
+                        heading=section.get("heading"),
+                        intro=section.get("intro"),
+                        groups=section.get("groups") or [{"entries": section.get("entries") or []}])
+            # Pages with teaser images get a wider column, so image and text can breathe.
+            page["wide"] = any(e.get("image") for g in page["groups"] for e in g.get("entries") or [])
+            template = "list.html"
+        out.write_text(env.get_template(template).render(shared, page=page), encoding="utf-8")
+    print(f"Built {', '.join(o.name for o in OUTPUTS)} from {CONTENT.name}")
     return 0
 
 
