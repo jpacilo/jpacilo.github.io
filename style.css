@@ -267,7 +267,8 @@ section > h2 {
   padding-top: 0.9rem;
   border-top: 1px solid var(--rule);
   color: var(--soft);
-  font-weight: 450;
+  font-size: var(--text-base);   /* same size as the body text, set apart by weight */
+  font-weight: 700;
 }
 
 section > p { margin-bottom: 0.3rem; }
