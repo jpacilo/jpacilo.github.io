@@ -1,12 +1,12 @@
 /* Type ratios after ruiying-ma.github.io. Layout: one lean column — name and links,
    then the bio and a short section, or a numbered list (projects, research).
-   Colours: FF7 Remake/Rebirth — Midgar steel neutrals, materia (mako) green for links.
+   Colours: FF7 Remake/Rebirth — Midgar steel neutrals, materia blue for links.
    Type: Newsreader, self-hosted. */
 
 @font-face {
   font-family: "Newsreader";
   src: url(fonts/newsreader.woff2) format("woff2");
-  font-weight: 400 700;
+  font-weight: 200 800;   /* the file's full weight range */
   font-display: swap;
 }
 
@@ -21,17 +21,20 @@
   --h1-gap: calc(0.5rem + 3.4px);
   --section-gap: 1.25rem;
 
-  /* Light: morning haze over the Sector 5 slums */
-  --ground: #f9faf8;   /* halfway between the original #f2f4f1 and white */
+  /* Light: cool, faintly blue off-white (no warm cast), Midgar steel text.
+     Every text colour clears 7:1 (WCAG AAA), for comfortable reading at any age. */
+  --ground: #f6f8fa;
   --ink: #0f1a1f;      /* Midgar steel: name, headings */
-  --soft: #34434a;     /* body */
-  --muted: #4d5a60;    /* footer */
-  /* Links: materia green (7.5:1 on the ground).
-     Materia blue alternative: --accent #174ea6, --accent-hover #123d8a, --select #cfdcf5;
-     dark #8bbcff / #b5d4ff / #1c3560. */
-  --accent: #065f47;
-  --accent-hover: #043d2e;
-  --select: #c6eadb;
+  --soft: #29363c;     /* body: a touch darker than steel, for easy reading */
+  --muted: #47545a;    /* footer, numbers, venues: 7:1 */
+  /* Links: deep materia blue (8.5:1 on the ground).
+     Materia green alternative: --accent #03704f, --accent-hover #02503a, --select #c6eadb;
+     dark #5fdcb0 / #8be9c6 / #17483a. */
+  --accent: #1a4597;
+  --accent-hover: #102d66;
+  --select: #d3def4;
+  --chip: #e3eaf6;     /* link pills: 7.4:1 with the blue */
+  --rule: #bfcbe0;     /* hairlines: a quiet blue-grey */
   color-scheme: light;
 }
 
@@ -43,9 +46,11 @@
     --ink: #e3ebed;
     --soft: #b3c1c7;
     --muted: #95a3a9;
-    --accent: #5fdcb0;
-    --accent-hover: #8be9c6;
-    --select: #17483a;
+    --accent: #8bbcff;
+    --accent-hover: #b5d4ff;
+    --select: #1c3560;
+    --chip: #15243d;
+    --rule: #2a3a55;
     color-scheme: dark;
   }
 }
@@ -55,9 +60,11 @@
   --ink: #e3ebed;
   --soft: #b3c1c7;
   --muted: #95a3a9;
-  --accent: #5fdcb0;
-  --accent-hover: #8be9c6;
-  --select: #17483a;
+  --accent: #8bbcff;
+  --accent-hover: #b5d4ff;
+  --select: #1c3560;
+  --chip: #15243d;
+  --rule: #2a3a55;
   color-scheme: dark;
 }
 
@@ -75,15 +82,23 @@ body {
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-size: var(--text-base);
+  font-weight: 450;   /* a little sturdier than the 400 regular, which renders thin on Macs */
   line-height: var(--line-body);
-  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark text on light renders fine with the system smoothing; light on dark looks
+   bolder than it is, so thin it back there. */
+:root[data-theme="dark"] body { -webkit-font-smoothing: antialiased; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body { -webkit-font-smoothing: antialiased; }
 }
 
 ::selection { background: var(--select); color: var(--ink); }
 
 a {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 700;   /* bold, so links stand apart from the steel body text */
   text-decoration: none;
 }
 
@@ -108,10 +123,10 @@ p {
   text-wrap: pretty;
 }
 
-/* One column, kept to a comfortable reading width (~90 characters a line). 800px is
-   tuned so every bio bullet ends on a near-full line instead of a stray last word. */
+/* One column, kept to a comfortable reading width (~90 characters a line). 815px is
+   tuned (with the 450 body weight) so every bio bullet ends on a near-full line. */
 .page {
-  max-width: 800px;
+  max-width: 815px;
   margin: 0 auto;
   padding: 3.5rem 1.5rem 5rem;
 }
@@ -177,38 +192,36 @@ p {
 
 .name a:hover { color: var(--accent); text-decoration: none; }
 
-/* Each item carries the "|" before it, and the list is pulled left by that width and
-   clipped, so a line never starts (or ends) with a stray "|" when the links wrap. */
-.links {
-  --sep: 1.15rem;
-  margin-top: 0.3rem;
-  white-space: nowrap;
-  overflow: hidden;
-}
+/* Links as soft blue pills: they read as buttons, invite a click and give a big
+   target. Hover (and the page you're on) fills them with the link blue. */
+.links { margin-top: 0.7rem; }
 
 .links ul {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 0 0 calc(-1 * var(--sep));
+  gap: 0.45rem 0.5rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.links li {
-  display: flex;
-  font-size: 0.96875rem;   /* 15.5px: a step under the 17.5px body */
+.links li { font-size: 0.96875rem; }   /* 15.5px: a step under the 17.5px body */
+
+.links a {
+  display: inline-block;
+  padding: 0.2rem 0.8rem 0.25rem;
+  border-radius: 999px;
+  background: var(--chip);
+  line-height: 1.4;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.links li::before {
-  content: "|";
-  width: var(--sep);
-  color: var(--muted);
-  text-align: center;
+.links a:hover,
+.links [aria-current] {
+  background: var(--accent);
+  color: var(--ground);
+  text-decoration: none;
 }
-
-.links a:focus-visible { outline-offset: -2px; }   /* stays inside the clipped box */
-
-.links [aria-current] { color: var(--ink); }
 
 /* ---------- Bio ---------- */
 
@@ -240,12 +253,21 @@ section:last-of-type {
 }
 
 h2 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.6rem;
   color: var(--ink);
   font-size: 1.625rem;   /* 26px */
   font-weight: 700;
   line-height: 1.55;
   letter-spacing: -0.005em;
+}
+
+/* Section titles on the home page: regular weight, under a hairline that runs the
+   full width of the column, so each section opens with a clear break */
+section > h2 {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-weight: 450;
 }
 
 section > p { margin-bottom: 0.3rem; }
@@ -266,6 +288,8 @@ section > p.intro { margin-bottom: 0.7em; }
 .bio .bullets li + li { margin-top: 0.55em; }
 
 .directions li + li { margin-top: 0.3rem; }
+
+.directions b { color: var(--accent); }   /* interest labels in the link blue */
 
 /* ---------- Projects and research: a numbered list ---------- */
 
@@ -422,10 +446,12 @@ footer p {
 
   .name { font-size: 1.875rem; }
 
-  /* Six links on one line from 360px up */
-  .links { --sep: 0.75em; font-size: clamp(0.8125rem, 3.6vw, 0.96875rem); }
+  /* Smaller pills on phones */
+  .links ul { gap: 0.4rem; }
 
-  .links li { font-size: inherit; }
+  .links li { font-size: 0.9375rem; }
+
+  .links a { padding: 0.2rem 0.65rem 0.25rem; }
 }
 
 /* Very small phones (320px): a touch smaller so the full name stays on one line */
