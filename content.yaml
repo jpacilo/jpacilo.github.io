@@ -85,7 +85,6 @@ projects:
             and compare solvers on speed, memory and solution&nbsp;length.
 
 research:
-  heading: Research
   groups:
     - heading: Published work
       entries:
