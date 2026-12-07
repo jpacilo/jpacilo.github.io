@@ -60,10 +60,21 @@ news: []
 # wide, in img/projects/); image_dark is optional, for the dark theme.
 projects:
   groups:
-    - heading: Explainers
+    - heading: MEng thesis/capstone
+      intro: My AI capstone at UP Diliman in collaboration with the Philippine Space&nbsp;Agency.
+      entries:
+        - title: Measuring urban green inequality at scale
+          url: https://huggingface.co/spaces/jpacilo/equitree
+          image: img/projects/equitree-light.webp
+          image_dark: img/projects/equitree-dark.webp
+          image_alt: Hexagon map of Quezon City shaded by satellite greenery
+          note: >-
+            Interactive technical report that measures greenery from Sentinel-2 imagery and from 19,632 segmented street-level images,
+            then maps how it is shared across wealth groups in Quezon City, home to 2.37 million people.
+            Greenery there leans towards poorer areas, the reverse of the pattern often reported in North American&nbsp;cities.
+    - heading: Technical Blog
       intro: >-
-        A selected few of my previous works that I decided to extend into interactive explainers and benchmarks,
-        for the sake of understanding the ideas more deeply and making them easier for others to explore and&nbsp;ponder.
+        A select few of my grad school coursework projects that I turned into interactive&nbsp;explainers.
       entries:
         - title: Re-thinking generalisation in deep learning
           url: https://huggingface.co/spaces/jpacilo/rethinking-generalisation
