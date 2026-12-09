@@ -74,7 +74,15 @@ projects:
           image_alt: Hexagon map of Quezon City shaded by satellite greenery
           note: >-
             Satellite NDVI and a DeepLabV3 segmentation model on 19k street-level images, measuring how greenery is shared across wealth in Quezon&nbsp;City.
-    - heading: Technical Blog
+    - heading: Technical Projects
+      entries:
+        - title: Estimating coal plant CO₂ from cooling tower plumes
+          url: https://huggingface.co/spaces/jpacilo/sat2emissions
+          image: img/projects/sat2emissions.webp
+          image_alt: Sentinel-2 image of a cooling tower with a bright water-vapour plume
+          note: >-
+            Two-stage model that reads cooling-tower plumes in Sentinel&#8209;2 images to estimate when coal plants run and their CO₂, within 11% of reported US totals for&nbsp;2020.
+    - heading: Technical Explainers
       intro: >-
         A select few of my grad school coursework projects that I turned into interactive&nbsp;explainers.
       entries:
