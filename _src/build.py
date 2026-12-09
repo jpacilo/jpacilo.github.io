@@ -23,7 +23,7 @@ SITE = Path(__file__).resolve().parent.parent
 CONTENT = SITE / "content.yaml"
 TEMPLATE_DIR = SITE / "_src"
 OUTPUTS = [SITE / f for f in ("index.html", "projects.html", "research.html")]
-PHOTO_OUT = "img/photo.jpg"   # generated from content.yaml's `photo`; the "photo" link opens it
+PHOTO_OUT = "img/photo.jpg"   # generated from content.yaml's `photo`, shown beside the name
 PHOTO_SIZE = 600
 RASTER = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -46,6 +46,14 @@ def md(text) -> Markup:
     s = LINK.sub(lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', s)
     s = BOLD.sub(r"<b>\1</b>", s)
     return Markup(s)
+
+
+INITIAL = re.compile(r"\b([A-Z]\.) (?=[A-Z])")
+
+
+def names(text: Markup) -> Markup:
+    """Keep each author's initial with their surname ("R.&nbsp;Cajote"), so a name never splits."""
+    return Markup(INITIAL.sub(r"\1&nbsp;", str(text)))
 
 
 def find_face(im: Image.Image) -> tuple[float, float, float] | None:
@@ -75,7 +83,8 @@ def find_face(im: Image.Image) -> tuple[float, float, float] | None:
             cr, cb = middle[..., 1], middle[..., 2]
             skin = float(((cr >= 133) & (cr <= 173) & (cb >= 77) & (cb <= 127)).mean())
             score = float(weight) * skin
-            if skin >= 0.4 and (best is None or score > best[0]):
+            # 0.15, not higher: warm indoor light pushes real skin out of the range
+            if skin >= 0.15 and (best is None or score > best[0]):
                 best = (score, (x + w / 2) / scale, (y + h / 2) / scale, h / scale)
     return best[1:] if best else None
 
@@ -175,6 +184,7 @@ def main() -> int:
     data["site"].setdefault("title", data.get("name", ""))
     data["site"]["description"] = data["site"].get("description") or ""
     data["links"] = data.get("links") or []
+    data["contact"] = data.get("contact") or []
     data["news"] = data.get("news") or []
     data["photo"] = prepare_photo(
         data.get("photo"), data.get("photo_focus"), data.get("photo_zoom"), data.get("photo_face_y")
@@ -188,6 +198,7 @@ def main() -> int:
     )
     env.filters["md"] = md
     env.filters["paragraphs"] = paragraphs
+    env.filters["names"] = names
     shared = dict(
         data,
         updated=date.today().strftime("%B %Y"),
@@ -204,8 +215,6 @@ def main() -> int:
                         heading=section.get("heading"),
                         intro=section.get("intro"),
                         groups=section.get("groups") or [{"entries": section.get("entries") or []}])
-            # Pages with teaser images get a wider column, so image and text can breathe.
-            page["wide"] = any(e.get("image") for g in page["groups"] for e in g.get("entries") or [])
             template = "list.html"
         out.write_text(env.get_template(template).render(shared, page=page), encoding="utf-8")
     print(f"Built {', '.join(o.name for o in OUTPUTS)} from {CONTENT.name}")

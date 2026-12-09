@@ -1,13 +1,12 @@
 {# The home page. Head, header and footer are in base.html. #}
 {% extends "base.html" %}
 {% block main %}
+    <main>
     <div class="bio">
       {%- if bio %}
-      <ul class="bullets">
-        {%- for para in bio | paragraphs %}
-        <li>{{ para | md }}</li>
-        {%- endfor %}
-      </ul>
+      {%- for para in bio | paragraphs %}
+      <p>{{ para | md }}</p>
+      {%- endfor %}
       {%- endif %}
     </div>
     {%- if news %}
@@ -24,12 +23,12 @@
     {%- if phd %}
 
     <section id="phd">
-      <h2>{{ phd.heading or "Seeking a PhD Position" }}</h2>
+      <h2>{{ (phd.heading or "Seeking a PhD Position") | md }}</h2>
       {%- if phd.intro %}
       <p class="intro">{{ phd.intro | md }}</p>
       {%- endif %}
       {%- if phd.directions %}
-      <ul class="bullets directions">
+      <ul class="directions">
         {%- for d in phd.directions %}
         <li><b>{{ d.label | md }}:</b> {{ d.text | md }}</li>
         {%- endfor %}
@@ -37,4 +36,5 @@
       {%- endif %}
     </section>
     {%- endif %}
+    </main>
 {% endblock %}

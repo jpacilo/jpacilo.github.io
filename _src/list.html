@@ -10,14 +10,10 @@
       {%- endif %}
       {%- for g in page.groups %}
       {%- if g.heading %}
-      {%- if page.heading %}
-      <h2 class="group">{{ g.heading }}</h2>
-      {%- else %}
-      <h1 class="heading">{{ g.heading }}</h1>
-      {%- endif %}
+      <h2 class="label">{{ g.heading }}</h2>
       {%- endif %}
       {%- if g.intro %}
-      <p class="intro">{{ g.intro | md }}</p>
+      <p class="group-intro">{{ g.intro | md }}</p>
       {%- endif %}
       <ol class="entries">
         {%- for e in g.entries or [] %}
@@ -32,12 +28,13 @@
           {%- endif %}
           <div>
           <p class="title">{% if e.url %}<a href="{{ e.url }}">{{ e.title | md }}</a>{% else %}{{ e.title | md }}{% endif %}</p>
-          {%- if e.authors %}
-          <p>{{ e.authors | md }}</p>
-          {%- endif %}
-          {%- if e.where or e.year or e.links %}
-          <p class="meta">{{ [e.where, e.year] | select | join(", ") | md }}
-            {%- for l in e.links or [] %} | <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+          {#- Authors, then venue and year, on one line. If the venue doesn't fit, it moves
+              to the next line whole, and the pipe stays at the end of the authors. #}
+          {%- set details = [e.where, e.year] | select | join(", ") %}
+          {%- if e.authors or details or e.links %}
+          <p>{{ e.authors | md | names }}
+            {%- if details or e.links %}{% if e.authors %}<span class="sep">&nbsp;|</span> {% endif %}<span class="meta">{{ details | md }}
+            {%- for l in e.links or [] %} | <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</span>{% endif %}</p>
           {%- endif %}
           {%- if e.note %}
           <p>{{ e.note | md }}</p>

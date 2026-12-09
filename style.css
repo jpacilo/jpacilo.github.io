@@ -1,70 +1,61 @@
-/* Type ratios after ruiying-ma.github.io. Layout: one lean column — name and links,
-   then the bio and a short section, or a numbered list (projects, research).
-   Colours: FF7 Remake/Rebirth — Midgar steel neutrals, materia blue for links.
-   Type: Newsreader, self-hosted. */
-
-@font-face {
-  font-family: "Newsreader";
-  src: url(fonts/newsreader.woff2) format("woff2");
-  font-weight: 200 800;   /* the file's full weight range */
-  font-display: swap;
-}
+/* A Macintosh-style page: San Francisco throughout (the system font, so nothing to
+   download), Apple's type steps (48 / 28 / 21 / 17 px), near-white ground, blue
+   "Learn more ›" style links. Layout after aserety.github.io: photo beside the name,
+   plain paragraphs, hairlines between parts, contact icons at the end.
+   Every text colour clears 7:1 (WCAG AAA) on its ground, for comfortable reading
+   at any age, so the grey and blue are a shade deeper than Apple's own. */
 
 :root {
-  --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI",
+    Roboto, Arial, sans-serif;
 
-  /* Ratios from the reference */
-  --text-base: 1.09375rem;  /* 17.5px: the reference's 16.2px, scaled up ~8% */
-  --text-small: 0.875rem;   /* 14px */
-  --line-body: 1.55;
-  --h1-size: 2.375rem;      /* 38px */
-  --h1-gap: calc(0.5rem + 3.4px);
-  --section-gap: 1.25rem;
+  --text-base: 1.0625rem;   /* 17px: Apple's body size */
+  --text-small: 0.9375rem;  /* 15px: entries */
+  --line-body: 1.6;
 
-  /* Light: cool, faintly blue off-white (no warm cast), Midgar steel text.
-     Every text colour clears 7:1 (WCAG AAA), for comfortable reading at any age. */
-  --ground: #f6f8fa;
-  --ink: #0f1a1f;      /* Midgar steel: name, headings */
-  --soft: #29363c;     /* body: a touch darker than steel, for easy reading */
-  --muted: #47545a;    /* footer, numbers, venues: 7:1 */
-  /* Links: deep materia blue (8.5:1 on the ground).
-     Materia green alternative: --accent #03704f, --accent-hover #02503a, --select #c6eadb;
-     dark #5fdcb0 / #8be9c6 / #17483a. */
-  --accent: #1a4597;
-  --accent-hover: #102d66;
-  --select: #d3def4;
-  --chip: #e3eaf6;     /* link pills: 7.4:1 with the blue */
-  --rule: #bfcbe0;     /* hairlines: a quiet blue-grey */
+  /* Light: Apple's near-white, faintly cool */
+  --ground: #fbfbfd;
+  --ink: #1d1d1f;       /* name, headings, body */
+  --muted: #4d4d52;     /* secondary text: 8:1 */
+  --accent: #004f9e;    /* links: Apple blue, deepened to 7.8:1 */
+  --underline: #c4c6cf;
+  --rule: #dcdde3;
+  --select: #cfe0f5;
+  --track: #e8e8ed;       /* segmented control */
+  --track-hover: #dcdce2;
+  --raised: #ffffff;
   color-scheme: light;
 }
 
-/* Dark: Midgar at night. Follows the system unless the toggle picked light,
-   or the toggle picked dark. Keep both blocks in sync. */
+/* Dark: graphite. Follows the system unless the toggle picked light, or the
+   toggle picked dark. Keep both blocks in sync. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ground: #0b1015;
-    --ink: #e3ebed;
-    --soft: #b3c1c7;
-    --muted: #95a3a9;
-    --accent: #8bbcff;
-    --accent-hover: #b5d4ff;
-    --select: #1c3560;
-    --chip: #15243d;
-    --rule: #2a3a55;
+    --ground: #16171b;
+    --ink: #f5f5f7;
+    --muted: #b0b0b6;
+    --accent: #66b5ff;
+    --underline: #4f5058;
+    --rule: #2e2f35;
+    --select: #1f3a5c;
+    --track: #26272c;
+    --track-hover: #303137;
+    --raised: #48494f;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --ground: #0b1015;
-  --ink: #e3ebed;
-  --soft: #b3c1c7;
-  --muted: #95a3a9;
-  --accent: #8bbcff;
-  --accent-hover: #b5d4ff;
-  --select: #1c3560;
-  --chip: #15243d;
-  --rule: #2a3a55;
+  --ground: #16171b;
+  --ink: #f5f5f7;
+  --muted: #b0b0b6;
+  --accent: #66b5ff;
+  --underline: #4f5058;
+  --rule: #2e2f35;
+  --select: #1f3a5c;
+  --track: #26272c;
+  --track-hover: #303137;
+  --raised: #48494f;
   color-scheme: dark;
 }
 
@@ -76,91 +67,97 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--serif);
-  font-optical-sizing: auto;
+  font-family: var(--font);
   font-size: var(--text-base);
-  font-weight: 450;   /* a little sturdier than the 400 regular, which renders thin on Macs */
+  font-weight: 400;
   line-height: var(--line-body);
-}
-
-/* Dark text on light renders fine with the system smoothing; light on dark looks
-   bolder than it is, so thin it back there. */
-:root[data-theme="dark"] body { -webkit-font-smoothing: antialiased; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body { -webkit-font-smoothing: antialiased; }
+  letter-spacing: -0.022em;   /* SF's own tracking at 17px */
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--select); color: var(--ink); }
 
+p { margin: 0; text-wrap: pretty; }
+
+b { font-weight: 600; }
+
 a {
   color: var(--accent);
-  font-weight: 700;   /* bold, so links stand apart from the steel body text */
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--accent-hover);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
+
+/* Links inside running text: underlined too, so they read as links without colour */
+.bio a,
+.lede a,
+.intro a,
+.group-intro a {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.bio a:hover,
+.lede a:hover,
+.intro a:hover,
+.group-intro a:hover { text-decoration-color: currentColor; }
 
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-b { font-weight: 700; }
-
-p {
-  margin: 0;
-  color: var(--soft);
-  text-wrap: pretty;
-}
-
-/* One column, kept to a comfortable reading width (~90 characters a line). 815px is
-   tuned (with the 450 body weight) so every bio bullet ends on a near-full line. */
+/* One width on every page, so the column never shifts between tabs */
 .page {
+  width: 100%;
   max-width: 815px;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 5rem;
+  padding: 5rem 1.5rem 5rem;
 }
 
 /* ---------- Theme toggle: top-right corner ---------- */
 
 .theme {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 18px;
+  right: 18px;
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: 8px;
   background: none;
-  color: var(--ink);
+  color: var(--muted);
   cursor: pointer;
 }
 
 .theme:hover { color: var(--accent); }
 
+/* Pixel icons: 8x8 cells drawn at 2px each, so the edges stay crisp */
 .theme svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.2s;
 }
+
+.theme:hover svg { transform: scale(1.08); }
 
 .theme .sun { display: none; }
 
@@ -172,153 +169,167 @@ p {
 :root[data-theme="dark"] .theme .moon { display: none; }
 :root[data-theme="dark"] .theme .sun { display: block; }
 
-/* ---------- Header, on every page: name, with the links below it ---------- */
+/* ---------- Header: photo, then name, links and one line ---------- */
 
-.top { margin-bottom: 1.5rem; }
+.top {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  column-gap: 2.25rem;
+  align-items: center;
+}
+
+.portrait img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  border-radius: 32px;   /* the Mac's app-icon corner */
+  object-fit: cover;
+}
 
 .name {
   margin: 0;
   color: var(--ink);
-  font-size: var(--h1-size);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 3rem;   /* 48px */
+  font-weight: 600;
+  line-height: 1.08;
   letter-spacing: -0.015em;
 }
 
-.name a {
-  color: inherit;
-  font-weight: inherit;
-}
+.name a { color: inherit; }
 
 .name a:hover { color: var(--accent); text-decoration: none; }
 
-/* Links as soft blue pills: they read as buttons, invite a click and give a big
-   target. Hover (and the page you're on) fills them with the link blue. */
-.links { margin-top: 0.7rem; }
+/* 17px, so the tagline fits on one line beside the photo on desktop */
+.lede {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* Pages: a macOS segmented control. A grey track, the current page raised in white */
+.links { margin-top: 1.1rem; }
 
 .links ul {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.5rem;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--track);
+  list-style: none;
+}
+
+.links a {
+  display: block;
+  padding: 0.3rem 1.05rem 0.35rem;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 0.9375rem;   /* 15px */
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  transition: background-color 0.15s;
+}
+
+.links a:hover {
+  background: var(--track-hover);
+  text-decoration: none;
+}
+
+.links [aria-current],
+.links [aria-current]:hover {
+  background: var(--raised);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+}
+
+.ext {
+  margin-left: 0.3em;
+  color: var(--muted);
+  font-size: 0.8em;
+}
+
+/* ---------- Home: bio, then sections under a hairline ---------- */
+
+main { margin-top: 3rem; }
+
+.bio p + p { margin-top: 1em; }
+
+section {
+  margin-top: 2.75rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+section > h2 {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-size: 1.75rem;   /* 28px */
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.007em;
+}
+
+section > p.intro { margin-bottom: 1.1rem; }
+
+/* Research directions: the label in semibold, then the question, set off by a thin bar */
+.directions {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.links li { font-size: 0.96875rem; }   /* 15.5px: a step under the 17.5px body */
-
-.links a {
-  display: inline-block;
-  padding: 0.2rem 0.8rem 0.25rem;
-  border-radius: 999px;
-  background: var(--chip);
-  line-height: 1.4;
-  transition: background-color 0.15s, color 0.15s;
+.directions li {
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
 }
 
-.links a:hover,
-.links [aria-current] {
-  background: var(--accent);
-  color: var(--ground);
-  text-decoration: none;
-}
+.directions li + li { margin-top: 1rem; }
 
-/* ---------- Bio ---------- */
+.directions b { color: var(--ink); }
 
-.bio {
-  margin-bottom: var(--section-gap);
-  padding-bottom: var(--section-gap);
-}
-
-/* Justified bio, with hyphenation so the gaps between words stay even. Phones keep
-   ragged lines, where justified text would leave big gaps. */
-@media (min-width: 641px) {
-  .bio li {
-    text-align: justify;
-    hyphens: auto;
-  }
-}
-
-/* ---------- Sections ---------- */
-
-section {
-  margin-bottom: var(--section-gap);
-  padding-bottom: var(--section-gap);
-}
-
-
-section:last-of-type {
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-h2 {
-  margin: 0 0 0.6rem;
-  color: var(--ink);
-  font-size: 1.625rem;   /* 26px */
-  font-weight: 700;
-  line-height: 1.55;
-  letter-spacing: -0.005em;
-}
-
-/* Section titles on the home page: regular weight, under a hairline that runs the
-   full width of the column, so each section opens with a clear break */
-section > h2 {
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--rule);
-  color: var(--soft);
-  font-size: var(--text-base);   /* same size as the body text, set apart by weight */
-  font-weight: 700;
-}
-
-section > p { margin-bottom: 0.3rem; }
-
-/* A gap after the intro line, matching the space between bio paragraphs */
-section > p.intro { margin-bottom: 0.7em; }
-
-/* Bulleted lists (bio, research directions), hanging so wrapped lines align with the text */
-.bullets {
+/* News (unused for now) */
+.news {
   margin: 0;
-  padding-left: 1.15em;
-  color: var(--soft);
-  text-wrap: pretty;
+  padding: 0;
+  list-style: none;
 }
 
-.bullets li::marker { color: var(--muted); }
+.news li {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+}
 
-.bio .bullets li + li { margin-top: 0.55em; }
+.news li + li { margin-top: 0.6rem; }
 
-.directions li + li { margin-top: 0.3rem; }
+.date { color: var(--muted); font-size: var(--text-small); }
 
-.directions b { color: var(--accent); }   /* interest labels in the link blue */
-
-/* ---------- Projects and research: a numbered list ---------- */
+/* ---------- Projects and research: titled groups of numbered entries ---------- */
 
 main { counter-reset: entry; }   /* numbering runs on across groups */
 
-.group {
-  margin: 0 0 0.35rem;
-  color: var(--muted);
-  font-size: var(--text-base);
-}
-
-.entries + .group { margin-top: 1.6rem; }
-
-.entries + .heading { margin-top: 2.25rem; }
-
-.heading {
-  margin: 0 0 0.5rem;
+.label {
+  margin: 0 0 1.25rem;
   color: var(--ink);
-  font-size: 1.625rem;   /* same as h2 */
-  font-weight: 700;
-  line-height: 1.55;
-  letter-spacing: -0.005em;
+  font-size: 1.3125rem;   /* 21px */
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.011em;
 }
 
-main > .intro { margin-bottom: 0.7em; }
+.entries + .label {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
 
-/* A clear gap between an intro and the list */
-.wide .intro { margin-bottom: 2rem; }
+.group-intro {
+  margin: -0.6rem 0 1.5rem;
+  color: var(--muted);
+}
 
 .entries {
   margin: 0;
@@ -328,61 +339,72 @@ main > .intro { margin-bottom: 0.7em; }
 
 .entries > li {
   position: relative;
-  padding-left: 1.9rem;
+  padding-left: 2.25rem;
   counter-increment: entry;
 }
 
-.entries > li + li { margin-top: 1.1rem; }
+.entries > li + li { margin-top: 1.4rem; }
 
 .entries > li::before {
-  content: counter(entry) ".";
+  content: counter(entry, decimal-leading-zero);
   position: absolute;
+  top: 0.1rem;
   left: 0;
   color: var(--muted);
+  font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
 }
 
 .entries p {
-  font-size: 0.96875rem;
-  line-height: 1.5;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
+.entries p b { color: var(--ink); }
+
+/* Venue and year follow the authors; if they don't fit, they move down whole */
+.entries .meta { display: inline-block; }
+
+.entries .sep { padding: 0 0.1em; }
+
 .entries .title {
   color: var(--ink);
-  font-size: 1rem;   /* 16px: the longest title still fits on one line */
+  font-size: var(--text-base);
   font-weight: 600;
-  line-height: var(--line-body);
+  line-height: 1.45;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.15rem;
 }
 
-.entries .meta { color: var(--muted); }
+.entries .title a { color: inherit; }
+
+.entries .title a:hover { color: var(--accent); }
 
 /* Teaser image (projects): beside the text, above it on phones */
-.wide { max-width: 940px; }   /* tuned: both project blurbs fill three even lines */
-
 .has-teaser {
-  --w: 152px;   /* 114px tall, just over the text beside it */
+  --w: 136px;   /* 102px tall; small enough for two-line blurbs in the 815px column */
   display: grid;
   grid-template-columns: var(--w) minmax(0, 1fr);
-  gap: 0 1.5rem;
+  gap: 0 1.75rem;
   align-items: center;
 }
 
-/* A short paragraph here, so fill the lines rather than split them evenly */
 .has-teaser p:not(.title) { text-wrap: pretty; }
 
 .has-teaser .title { margin-bottom: 0.3rem; }
 
 .entries > .has-teaser + .has-teaser { margin-top: 2.5rem; }
 
-@media (min-width: 900px) {
-  .has-teaser { column-gap: 2.5rem; }
-}
+.entries > .has-teaser::before { top: 50%; transform: translateY(-50%); }
 
 .teaser img {
   display: block;
   width: var(--w);
   height: calc(var(--w) * 0.75);
+  border-radius: 10px;
   object-fit: contain;
 }
 
@@ -396,66 +418,83 @@ main > .intro { margin-bottom: 0.7em; }
   :root:not([data-theme="light"]) .teaser .on-light { display: none; }
 }
 
-@media (max-width: 640px) {
-  .has-teaser { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+/* ---------- Contact icons, at the foot of every page ---------- */
 
-  .entries > .has-teaser::before { align-self: start; }   /* number level with the image */
+.contact {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
 }
 
-/* News: date in a fixed column, text beside it */
-.news {
+.contact ul {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.news li {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-  color: var(--soft);
-  line-height: 1.5;
-}
-
-.date {
-  flex-shrink: 0;
-  width: 5.75rem;
-  font-size: var(--text-small);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* ---------- Footer ---------- */
-
-footer {
-  margin-top: 2.5rem;
-  text-align: right;
-}
-
-footer p {
+.contact a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   color: var(--muted);
-  font-size: 0.8125rem;   /* 13px */
+}
+
+.contact a:hover { color: var(--accent); }
+
+.contact svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- Phones ---------- */
 
 @media (max-width: 640px) {
-  .page { padding: 2rem 1.25rem 3.5rem; }
+  .page { padding: 3.25rem 1.25rem 3.5rem; }
 
-  .name { font-size: 1.875rem; }
+  /* Photo and name side by side; the one-liner drops below them */
+  .top {
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+  }
 
-  /* Smaller pills on phones */
-  .links ul { gap: 0.4rem; }
+  .who { display: contents; }
 
-  .links li { font-size: 0.9375rem; }
+  .portrait { grid-row: 1; }
 
-  .links a { padding: 0.2rem 0.65rem 0.25rem; }
-}
+  .portrait img { width: 96px; height: 96px; border-radius: 22px; }
 
-/* Very small phones (320px): a touch smaller so the full name stays on one line */
-@media (max-width: 359px) {
-  .name { font-size: 1.625rem; }
+  .who > .name { grid-column: 2; grid-row: 1; align-self: center; padding-right: 2.25rem; font-size: 2rem; }   /* clear of the toggle */
+
+  .links { grid-column: 1 / -1; grid-row: 3; margin-top: 0.9rem; }
+
+  /* A full-width bar of equal segments, like iOS */
+  .links ul { display: flex; flex-wrap: nowrap; }
+
+  .links li { flex: 1 1 auto; }
+
+  .links a { padding: 0.35rem 0.25rem 0.4rem; text-align: center; white-space: nowrap; }
+
+
+  .lede { grid-column: 1 / -1; grid-row: 2; margin-top: 1.4rem; }
+
+  main { margin-top: 2.25rem; }
+
+  section > h2 { font-size: 1.5rem; }
+
+  .has-teaser { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+
+  .entries > .has-teaser::before { top: 0.1rem; transform: none; }
+
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
 }
