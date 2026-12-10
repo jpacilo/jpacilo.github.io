@@ -75,6 +75,7 @@ projects:
           note: >-
             Satellite NDVI and a DeepLabV3 segmentation model on 19k street-level images, measuring how greenery is shared across wealth in Quezon&nbsp;City.
     - heading: Technical Projects
+      intro: Previous industry projects that piqued my interest, which I turned into interactive&nbsp;reports.
       entries:
         - title: Estimating coal plant CO₂ from cooling tower plumes
           url: https://huggingface.co/spaces/jpacilo/sat2emissions
