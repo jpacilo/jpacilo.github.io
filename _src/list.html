@@ -27,10 +27,13 @@
           </a>
           {%- endif %}
           <div>
-          <p class="title">{% if e.url %}<a href="{{ e.url }}">{{ e.title | md }}</a>{% else %}{{ e.title | md }}{% endif %}</p>
+          {#- A project (no authors or venue) shows its year after the title, in grey #}
+          {%- set year_in_title = e.year and not (e.authors or e.where or e.links) %}
+          <p class="title">{% if e.url %}<a href="{{ e.url }}">{{ e.title | md }}</a>{% else %}{{ e.title | md }}{% endif %}
+            {%- if year_in_title %} <span class="year">({{ e.year }})</span>{% endif %}</p>
           {#- Authors, then venue and year, on one line. If the venue doesn't fit, it moves
               to the next line whole, and the pipe stays at the end of the authors. #}
-          {%- set details = [e.where, e.year] | select | join(", ") %}
+          {%- set details = [e.where, None if year_in_title else e.year] | select | join(", ") %}
           {%- if e.authors or details or e.links %}
           <p>{{ e.authors | md | names }}
             {%- if details or e.links %}{% if e.authors %}<span class="sep">&nbsp;|</span> {% endif %}<span class="meta">{{ details | md }}

@@ -67,17 +67,19 @@ projects:
     - heading: MEng thesis/capstone
       intro: My AI capstone at UP Diliman in collaboration with the Philippine Space&nbsp;Agency.
       entries:
-        - title: Measuring urban green inequality at scale
+        - title: Measuring urban green inequality from satellite and street view imagery
+          year: 2025
           url: https://huggingface.co/spaces/jpacilo/equitree
           image: img/projects/equitree-light.webp
           image_dark: img/projects/equitree-dark.webp
           image_alt: Hexagon map of Quezon City shaded by satellite greenery
           note: >-
-            Satellite NDVI and a DeepLabV3 segmentation model on 19k street-level images, measuring how greenery is shared across wealth in Quezon&nbsp;City.
+            Satellite NDVI and a DeepLabV3 segmentation model on 19k street-level images, measuring how greenery exposure is shared across wealth in Quezon&nbsp;City.
     - heading: Technical Projects
       intro: Previous industry projects that piqued my interest, which I turned into interactive&nbsp;reports.
       entries:
         - title: Estimating coal plant CO₂ from cooling tower plumes
+          year: 2026
           url: https://huggingface.co/spaces/jpacilo/sat2emissions
           image: img/projects/sat2emissions.webp
           image_alt: Sentinel-2 image of a cooling tower with a bright water-vapour plume
@@ -88,6 +90,7 @@ projects:
         A select few of my grad school coursework projects that I turned into interactive&nbsp;explainers.
       entries:
         - title: Re-thinking generalisation in deep learning
+          year: 2024
           url: https://huggingface.co/spaces/jpacilo/rethinking-generalisation
           image: img/projects/rethinking-generalisation-light.webp
           image_dark: img/projects/rethinking-generalisation-dark.webp
@@ -95,6 +98,7 @@ projects:
           note: >-
             Interactive reproduction of a seminal 2016 paper: a network that hits 86% on CIFAR&#8209;10 also memorises random labels, so capacity can't explain&nbsp;generalisation.
         - title: Understanding search with the 8-puzzle
+          year: 2023
           url: https://huggingface.co/spaces/jpacilo/understanding-search
           image: img/projects/understanding-search-light.webp
           image_dark: img/projects/understanding-search-dark.webp
