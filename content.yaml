@@ -13,10 +13,10 @@ photo_zoom: 3.3
 photo_face_y: 46%
 
 # One line under the name, beside the photo (every page)
-lede: data scientist / software engineer interested in climate problems
+lede: data scientist and software engineer interested in solving climate problems
 
 bio: >-
-    I lead the software engineering for one work package of CE2M, a government-led project in Singapore building federated scientific optimisation models for net zero planning. I&nbsp;have six years of experience as a&nbsp;data scientist and machine learning engineer across telecom, logistics and energy&nbsp;industries.
+    I lead the software and data engineering for one work package of CE2M, a government-led project in Singapore building federated optimisation models for net zero planning. I&nbsp;have six years of experience as a&nbsp;data scientist and machine learning engineer across telecom, logistics and energy&nbsp;industries.
 
 # Pages, as a macOS-style segmented control under the name. Links to other sites
 # (the CV) get a small arrow.

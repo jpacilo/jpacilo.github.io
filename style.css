@@ -66,6 +66,10 @@ html {
   scrollbar-gutter: stable;   /* the header stays put between long and short pages */
 }
 
+/* Draw the whole page at 125% on wide screens, as if the browser were zoomed in.
+   Only from 1100px, where the 815px column still fits, so nothing scrolls sideways. */
+@media (min-width: 1100px) { html { zoom: 1.25; } }
+
 body {
   display: flex;
   flex-direction: column;
